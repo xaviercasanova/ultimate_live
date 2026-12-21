@@ -1,4 +1,4 @@
-const C='ultimate-live-v7';const F=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const C='ultimate-live-v8';const F=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(a=>Promise.all(a.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 // Réseau d'abord (les mises à jour arrivent seules), cache en secours hors connexion.
